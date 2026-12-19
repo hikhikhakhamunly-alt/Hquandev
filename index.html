@@ -1,509 +1,265 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HQuan.com</title>
-<script>window.HQ_API="https://hq-api.hikhikhakhamunly.workers.dev";</script>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-html,body{background:#050a1c;color:#fff;font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-body{min-height:100vh;background:radial-gradient(circle at 0 45%,#0b3a8a33,transparent 45%),#050a1c}
-.app{max-width:480px;margin:0 auto;padding:0 12px}
-svg{display:block;flex:none}
-.cut{--k:12px;position:relative;background:var(--b,#3a7bff);clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k))}
-.cut::before{content:"";position:absolute;inset:1.5px;background:var(--f,#08123a);clip-path:polygon(calc(var(--k) - 1px) 0,100% 0,100% calc(100% - var(--k) + 1px),calc(100% - var(--k) + 1px) 100%,0 100%,0 calc(var(--k) - 1px))}
-.cut>*{position:relative;z-index:1}
-.g{filter:drop-shadow(0 0 5px var(--b,#3a7bff))}
-.hd{margin:0 -12px;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 8px;background:linear-gradient(110deg,#0b1f5e,#07112f 70%,#10176a);border-bottom:2px solid #1b49c8}
-.hd-top{display:flex;gap:11px;align-items:center}
-.logo{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#4aa0ff,#0c2c92);border:3px solid #5ab6ff;box-shadow:0 0 18px #2f8bff,inset 0 0 10px #8fd0ff88}
-.hd h1{font-size:31px;font-weight:900;line-height:1;letter-spacing:-.3px;background:linear-gradient(#fff 30%,#7fd6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #2f8bff)}
-.hd p{margin:3px 0 5px;font-size:11.5px;color:#dbe7ff}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 12px 2px 8px;border-radius:99px;background:#09163f;border:1px solid #1d3f9a;font-size:11.5px;font-weight:700;color:#7dffb0}
-.pill i{width:8px;height:8px;border-radius:50%;background:#2ee86b;box-shadow:0 0 7px #2ee86b}
-.pill.off{color:#ff8a8a}.pill.off i{background:#ff4d4f;box-shadow:0 0 7px #ff4d4f}
-.feat{display:flex;gap:9px;margin-top:8px;font-size:11px;color:#d0e0ff;align-items:center}
-.feat .d{opacity:.6}
-.tabs{display:grid;grid-template-columns:1.45fr 1.2fr .9fr 1fr .9fr;gap:5px;margin-top:12px}
-.tab{height:58px;cursor:pointer;--k:10px}
-.tab>.in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:700;line-height:1.2;gap:1px}
-.tab small{font-size:12.5px;font-weight:600;opacity:.8}
-.tab .ic{font-size:22px;line-height:1}
-.t-all{--b:#58b0ff;--f:linear-gradient(135deg,#2a6bff,#1a2fb0)}
-.t-all>.in{flex-direction:row;gap:9px;text-align:left;font-size:16px}
-.t-ru{--b:#8b4be0;--f:#0b1236;color:#c9a0ff}
-.t-tu{--b:#1fd0c8;--f:#08143a;color:#8ff5ef}
-.t-tr{--b:#d19a1f;--f:#14130e;color:#ffc94d}
-.tab:not(.t-all){opacity:.92}.tab.on{opacity:1}
-.row{display:flex;gap:7px;margin-top:9px}
-.chip{flex:1;height:28px;border-radius:99px;border:1.5px solid #1d55e0;background:#091233;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap;box-shadow:0 0 8px #2f6bff55}
-.chip em{font-style:normal;opacity:.8;font-weight:500}
-.chip.on{background:#13308f;border-color:#58b0ff}
-.row2 .chip{flex:none;padding:0 11px;height:27px;font-size:12.5px}
-.search{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:0 10px;height:27px;border-radius:99px;border:1.5px solid #1d6fd8;background:#091233;color:#7fb4ff}
-.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:12px}
-.search input::placeholder{color:#7f9cc8}
-.stats{display:flex;align-items:center;margin-top:9px;height:38px;border-radius:12px;border:1px solid #17306f;background:#09112e}
-.st{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;font-size:10.5px;color:#b8c8ea;white-space:nowrap}
-.st+.st{border-left:1px solid #1d2f66}
-.st b{display:block;font-size:17px;color:#25b8ff;line-height:1.1}
-.st.f b{color:#2ee86b}
-.lh{margin-top:10px;height:49px;--k:10px;--b:#2a62e8;--f:#08102c}
-.lh>.in{height:100%;display:flex;align-items:center;gap:8px;padding:0 10px 0 12px}
-.lh .l{display:flex;gap:9px;align-items:center;flex:1;min-width:0}
-.lh h3{font-size:14.5px;white-space:nowrap;line-height:1.2}
-.lh small{font-size:10.5px;color:#a9bbe0;white-space:nowrap;display:block;line-height:1.2}.lh small b{color:#fff;font-size:11.5px}
-.sort{display:flex;align-items:center;gap:5px;padding:0 8px;height:27px;border-radius:9px;border:1.5px solid #a24be0;background:#0c1030;font-size:12px;white-space:nowrap;flex:none}
-#list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.c0{--b:#3a7bff}.c1{--b:#1fe0e8}.c2{--b:#b24bff}
-.card{min-height:118px;padding:10px;display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:8px;--k:12px;--f:linear-gradient(135deg,#0b1744,#070f30)}
-.th{position:relative;border-radius:9px;overflow:hidden;height:92px;display:flex;align-items:flex-end;justify-content:center;align-self:center}
-.t0{background:linear-gradient(#1a0f48,#4a2a8a 55%,#14224a)}
-.t1{background:linear-gradient(#4a6aa8,#f5883a 60%,#1a2a5a)}
-.t2{background:linear-gradient(#3b3a8a,#d4608a 60%,#1a2050)}
-.hot{position:absolute;left:0;top:0;z-index:2;background:linear-gradient(90deg,#ff2c55,#ff5a3c);font-size:10px;font-weight:900;padding:2px 8px;border-radius:0 0 8px 0}
-.play{position:absolute;top:22px;left:50%;margin-left:-14px;width:28px;height:28px;border-radius:50%;background:#000b;display:grid;place-items:center;font-size:11px}
-.cd{width:calc(100% - 8px);margin-bottom:4px;height:36px;border-radius:10px;background:#0a1544ee;border:1.5px solid #2f7bff;display:flex;align-items:center;justify-content:center;gap:4px;color:#5ab0ff}
-.cd .n{font-size:17px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.cd .l{font-size:9.5px;font-weight:700;color:#25d0ff;margin-top:2px}
-.cd.warn{border-color:#ff5a3c}
-.mid{min-width:0;display:flex;flex-direction:column;justify-content:center}
-.nm{display:flex;align-items:center;gap:5px;min-width:0}
-.nm b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fl{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:99px;border:1px solid #3b5aa8;background:#0a1233;white-space:nowrap}
-.tag{align-self:flex-start;margin:4px 0;padding:1px 9px;border-radius:7px;background:#0e3a8a55;border:1.5px solid #2f7bff;color:#5ab0ff;font-weight:800;font-size:11px}
-.tag.tui{border-color:#1fd0c8;color:#7ff3ee;background:#0a3a4a55}.tag.treo{border-color:#d19a1f;color:#ffc94d;background:#3a2a0a55}
-.xu{display:flex;align-items:center;gap:5px;color:#ffa726;font-weight:800;font-size:13.5px;white-space:nowrap}
-.coin{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa5b8 55%,#4a5370);flex:none}
-.mid ul{margin-top:4px;list-style:none;font-size:12px;line-height:1.4;color:#eaf0ff;white-space:nowrap}
-.mid li::before{content:"•";margin-right:6px;color:#8fa6d8}
-.rt{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px}
-.dots{align-self:flex-end;color:#a9bbe0;font-weight:900;font-size:13px;line-height:.6;letter-spacing:1px;padding-top:4px}
-.open{width:100%;height:36px;border-radius:11px;border:1.5px solid #7fa8ff;color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;white-space:nowrap;background:linear-gradient(90deg,#2f5bff,#6a4bff);box-shadow:0 0 10px #5a6bff99}
-.open.pu{background:linear-gradient(90deg,#8a3dea,#c04bff);border-color:#d79bff}
-.open:disabled{opacity:.6}
-.clk{width:27px;height:27px;border-radius:50%;border:2px solid #5ab0ff;display:grid;place-items:center;background:#08102c;box-shadow:0 0 8px #2f7bff}
-.empty{text-align:center;color:#8fa6d8;padding:24px 0;font-size:13px}
-.ban{margin:12px -12px 0;height:52px;position:relative;overflow:hidden;background:linear-gradient(90deg,#140a38,#07102e 55%,#0a2a6a)}
-.ban b{position:absolute;left:34px;top:7px;font:italic 800 17px/1 Georgia,serif;color:#9a7bff;text-shadow:0 0 10px #7a5bff}
-.ban span{position:absolute;left:40px;top:29px;font-style:italic;font-size:11px;color:#d6c8ff}
-.ban i{position:absolute;right:-40px;top:2px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#4a8bff88,#0a1a4a 62%,transparent 64%)}
-.sp{height:calc(70px + env(safe-area-inset-bottom,0px))}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#050a1c;border-top:1px solid #17306f;padding-bottom:env(safe-area-inset-bottom,0px)}
-.nv{max-width:480px;margin:0 auto;height:54px;display:flex;align-items:center}
-.nv a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#c4d2f0;position:relative;cursor:pointer}
-.nv a.on{color:#3b9bff;font-weight:700}
-.nv .ct{flex:1.1;height:100%}
-.ct .bt{position:absolute;left:50%;top:-24px;margin-left:-27px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#4aa0ff,#0c2c92);border:3px solid #5ab6ff;box-shadow:0 0 0 4px #0b1a5a,0 0 22px #2f8bff}
-.rd::after{content:"";position:absolute;top:-1px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:#ff3b3b}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HQuann — Portal & Sync</title>
+  <style>
+    :root {
+      /* Giữ phần ngoài sáng/tương phản rõ */
+      --outer-bg: #f6f8fb;
+      --outer-surface: #ffffff;
+      --outer-ink: #0f172a;
+      --outer-muted: #475569;
+      --outer-border: #e2e8f0;
 
-.app{width:100%;max-width:480px;margin-inline:auto}
-img,video,canvas{max-width:100%}
-button,input{font:inherit}
-#list,.card,.mid,.rt,.nm b{min-width:0}
+      /* Phần trong đồng bộ màu: xanh navy/indigo dịu + accent ngọc */
+      --inner-bg: #0f1b2d;
+      --inner-card: #16263d;
+      --inner-card-hover: #1d3250;
+      --inner-ink: #e6eef8;
+      --inner-muted: #9fb3c8;
+      --inner-border: rgba(148, 184, 224, 0.18);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
 
-@media (min-width:900px){
-  body{background:radial-gradient(ellipse at 15% 25%,#123b8b55,transparent 36%),radial-gradient(ellipse at 85% 70%,#172c7950,transparent 38%),#030817}
-  .app{max-width:1180px;padding:0 30px}
-  .hd{margin:0 -30px;padding:22px 34px 15px;border-bottom-width:3px}
-  .hd-top{max-width:1120px;margin:0 auto;gap:16px}
-  .logo{width:66px;height:66px}
-  .hd h1{font-size:36px}
-  .tabs,.row,.stats{max-width:760px;margin-left:auto;margin-right:auto}
-  .lh,.ban{max-width:1120px;margin-left:auto;margin-right:auto}
-  #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-  nav{background:#04091bF2;backdrop-filter:blur(12px)}
-  .nv{max-width:1120px;height:66px}
-}
-@media (min-width:1250px){
-  .app{max-width:1320px}
-  #list{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--outer-bg);
+      color: var(--outer-ink);
+    }
 
-.admin-group{display:flex;align-items:center;gap:11px;width:100%;max-width:760px;min-height:54px;margin:11px auto 0;padding:9px 13px;border:1px solid #2877e8;border-radius:13px;color:#fff;text-decoration:none;background:linear-gradient(105deg,#10265f,#091333 72%,#111c50)}
-.admin-group .tg-icon{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#54b8ff,#1260d8)}
-.admin-group .ag-copy{min-width:0;flex:1}
-.admin-group b{display:block;font-size:13px;line-height:1.25}
-.admin-group small{display:block;margin-top:3px;color:#a9c9ff;font-size:10.5px}
-.admin-group .ag-go{font-size:19px;color:#80caff}
+    /* PHẦN NGOÀI: GIỮ NGUYÊN BỐ CỤC */
+    .outer-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--outer-border);
+    }
+    .outer-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--outer-ink);
+    }
+    .hero {
+      padding: 40px 0 28px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--outer-muted);
+      max-width: 64ch;
+    }
 
-@keyframes neonText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes tickerSlide{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
-.hd h1,.ban b,.lh h3{background:linear-gradient(90deg,#39e7ff,#b18cff,#ff6cb5,#ffd166,#39e7ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:neonText 8s linear infinite}
+    /* PHẦN TRONG: TÔNG MÀU ĐỒNG BỘ */
+    .inner-shell {
+      background: var(--inner-bg);
+      color: var(--inner-ink);
+      border-radius: 20px;
+      border: 1px solid var(--inner-border);
+      padding: 24px;
+      margin-bottom: 48px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+    }
+    .inner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--inner-border);
+      margin-bottom: 20px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--inner-border);
+      background: var(--inner-card);
+      color: var(--inner-ink);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--inner-card-hover); }
+    .btn-primary {
+      background: var(--accent);
+      color: #062033;
+      border-color: transparent;
+    }
 
-.notice-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:#02040bdc;backdrop-filter:blur(9px)}
-.notice-overlay[hidden]{display:none}
-.notice-box{width:min(100%,480px);max-height:min(82vh,720px);overflow:auto;border-radius:22px;padding:1.5px;background:linear-gradient(125deg,#00e5ff,#8b5cf6,#ff3cac,#ffb020,#00e5ff)}
-.notice-inner{border-radius:20px;background:linear-gradient(155deg,#171923,#0a1024 75%);overflow:hidden}
-.notice-head{display:flex;align-items:center;gap:10px;padding:17px 19px;border-bottom:1px solid #ffffff18}
-.notice-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#ff8a00,#ff286f,#8b5cf6);font-size:20px}
-.notice-close{margin-left:auto;border:0;background:#ffffff12;color:#dbeafe;width:32px;height:32px;border-radius:10px;font-size:21px;cursor:pointer}
-.notice-body{padding:18px 19px 15px;color:#e6eaf5;font-size:14px;line-height:1.7}
-.notice-welcome{font-size:18px;font-weight:900;margin-bottom:10px}
-.notice-ticker{height:34px;overflow:hidden;border-radius:10px;background:#ffffff09;margin:12px 0 16px;display:flex;align-items:center}
-.notice-ticker span{white-space:nowrap;animation:tickerSlide 13s linear infinite;font-size:16px;letter-spacing:8px}
-.notice-section{margin-top:13px;padding:12px 13px;border-radius:13px;background:#ffffff0a;border:1px solid #ffffff14}
-.notice-section b{display:block;color:#77e6ff;font-size:13px;margin-bottom:5px}
-.notice-contact{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:9px 12px;border-radius:10px;text-decoration:none;color:#75efff;background:#082a45;border:1px solid #1689b5;font-weight:800}
-.notice-foot{padding:0 19px 18px}
-.notice-ok{width:100%;border:0;border-radius:12px;padding:13px 16px;color:#fff;font-weight:900;font-size:14px;cursor:pointer;background:linear-gradient(100deg,#ff7a18,#ff287b,#8b5cf6,#18bde9)}
-
-.ctv{max-width:760px;margin:12px auto 0;padding:13px;border:1px solid #2a62e8;border-radius:14px;background:linear-gradient(110deg,#0d1f55,#08102c 75%)}
-.ctv h3{font-size:14.5px;display:flex;align-items:center;gap:7px}
-.ctv small{display:block;color:#a9c9ff;font-size:11px;margin:3px 0 9px}
-.ctv-list{display:grid;gap:7px}
-.ctv-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;background:#09163f;border:1px solid #1d3f9a}
-.ctv-av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;background:linear-gradient(145deg,#54b8ff,#1260d8)}
-.ctv-item a{margin-left:auto;font-size:12px;font-weight:800;color:#7dd3ff;text-decoration:none}
-.ctv-empty{padding:12px;text-align:center;font-size:12.5px;color:#8fa6d8;border:1px dashed #1d3f9a;border-radius:11px}
-.ctv-apply{display:flex;justify-content:center;align-items:center;height:38px;margin-top:10px;border-radius:11px;font-weight:800;font-size:12.5px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#2f5bff,#6a4bff)}
-
-.t-ctv{--b:#ff5ac8;--f:#160a1f;color:#ffa6e6}
-.adm[hidden]{display:none}
-.adm{position:fixed;inset:0;z-index:10000;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 40px;background:radial-gradient(circle at 0 15%,#0b3a8a66,transparent 45%),#03060f}
-.adm .w{max-width:560px;margin:0 auto}
-.adm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.adm-lg{display:flex;align-items:center;gap:10px}.adm-lg b{font-size:23px;font-weight:900}.adm-lg b i{font-style:normal;color:#25b8ff}.adm-lg small{display:block;font-size:9.5px;letter-spacing:5px;color:#8fb2ff}
-.adm-x{width:38px;height:38px;border-radius:50%;border:1px solid #2a62e8;background:#08123a;color:#fff;font-size:20px;cursor:pointer}
-.adm .box{border:1.5px solid #2a62e8;border-radius:22px;padding:18px;background:linear-gradient(145deg,#0b1a4acc,#050c26);margin-bottom:14px}
-.adm .bh{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #1d3f9a;margin-bottom:14px;font-weight:800;letter-spacing:2px;font-size:13px}
-.fld{display:flex;align-items:center;gap:12px;border:1px solid #2a62e8;border-radius:14px;background:#07123a;padding:8px 12px;margin-bottom:12px}
-.fld>span{font-size:20px;width:26px;text-align:center;color:#7fb4ff}.fld div{flex:1;min-width:0}.fld small{display:block;font-size:11px;color:#a9c9ff}
-.adm input,.adm textarea,.adm select{width:100%;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:15px;padding:2px 0}
-.adm textarea{min-height:64px;resize:vertical}
-.eye{background:none;border:0;color:#7fb4ff;font-size:18px;cursor:pointer}
-.adm .btn{width:100%;height:50px;border:0;border-radius:14px;font-weight:800;font-size:15px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#1fd0ff,#2a62ff)}
-.adm .btn.s{height:34px;width:auto;padding:0 12px;font-size:12px}.adm .btn.g{background:#12245f;border:1px solid #2a62e8}.adm .btn.r{background:#4a1626;border:1px solid #ff5a6a}
-.adm .chk{display:flex;align-items:center;gap:9px;margin:2px 0 14px;font-size:13.5px}.adm .chk input{width:20px;height:20px}
-.adm .msg{min-height:16px;font-size:12.5px;margin-top:10px}.adm .bad{color:#ff8a8a}.adm .good{color:#7dffb0}
-.stabs{display:flex;gap:6px;margin-bottom:12px}.stabs button{flex:1;height:40px;border-radius:12px;border:1px solid #2a62e8;background:#08123a;color:#c4d2f0;font-weight:700;cursor:pointer}.stabs button.on{background:linear-gradient(90deg,#1fd0ff55,#2a62ff88);color:#fff}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2 .fld{margin-bottom:0}
-.krow{border:1px solid #1d3f9a;border-radius:13px;padding:10px;margin-top:8px;background:#07123a}
-.pill2{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:99px;margin-left:6px}.p-ok{background:#0c3a22;color:#7dffb0}.p-wait{background:#102a6a;color:#8fc0ff}.p-bad{background:#4a1626;color:#ff8a8a}
-.newk{width:100%;min-height:80px;margin-top:10px;border:1px dashed #25b8ff;border-radius:12px;padding:10px;font-family:monospace;color:#7dffb0;background:#04210f}
-.blk{border:1px dashed #2a62e8;border-radius:12px;padding:10px;margin-top:10px}.blk input,.blk textarea{border-bottom:1px solid #1d3f9a;margin-bottom:6px;padding:7px 2px}
-.adm .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-
-.locked .app,.locked nav{display:none!important}
-#gate{display:none;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px 40px}
-.locked #gate{display:block}
-#gate .w{max-width:480px;margin:0 auto}
-#gate .box{border:1.5px solid #2a62e8;border-radius:22px;padding:18px;background:linear-gradient(145deg,#0b1a4acc,#050c26);margin-bottom:14px}
-#gate input{width:100%;background:#07123a;border:1px solid #2a62e8;border-radius:14px;color:#fff;font-size:16px;padding:13px;outline:0}
-#gate .go{width:100%;height:50px;margin-top:12px;border:0;border-radius:14px;font-weight:800;font-size:15px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#1fd0ff,#2a62ff)}
-#gate .gm{min-height:18px;margin-top:10px;font-size:13px}#gate .gm.bad{color:#ff8a8a}#gate .gm.good{color:#7dffb0}
-#gate .dv{display:flex;gap:8px;align-items:center;margin-top:14px;padding:10px;border:1px dashed #2a62e8;border-radius:12px}
-#gate .dv button,#gate .lnk{border:1px solid #2a62e8;background:#12245f;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none}
-#gate .lks{display:grid;grid-template-columns:1fr 1fr;gap:8px}#gate .lks .lnk{display:flex;align-items:center;justify-content:center;height:44px}
-#gate .ft{text-align:center;font-size:11px;color:#647f96;margin-top:18px;line-height:1.9}
-#gate .ft a{color:#7dd3ff;cursor:pointer;text-decoration:underline}
-
-.link-hub{max-width:1120px;margin:12px auto 0;padding:14px;border-radius:16px;border:1px solid #2b66f066;background:linear-gradient(145deg,#0c1b4d88,#060d26cc);backdrop-filter:blur(8px)}
-.link-hub-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.link-hub-top h3{font-size:15px;font-weight:900}
-.link-hub-top small{color:#a9c9ff;font-size:11.5px}
-.cat-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.cat-pill{border:1px solid #2a62e8;background:#09153d;color:#cfe0ff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
-.cat-pill.on{background:linear-gradient(90deg,#1fd0ff33,#2a62ff66);border-color:#68c4ff;color:#fff}
-.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
-.link-card{border:1px solid #1e429c;border-radius:13px;padding:11px 12px;background:#071133d9;display:flex;flex-direction:column;gap:7px}
-.link-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.link-badge{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#12327a;color:#8ad8ff;border:1px solid #2d6ce0}
-.link-meta{font-size:11.5px;color:#ffd074;font-weight:700}
-.link-title{font-size:13.5px;font-weight:800;color:#fff;word-break:break-word}
-.link-url{font-size:11px;color:#93b4e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.link-actions{display:flex;gap:6px;margin-top:auto}
-.lbtn{flex:1;height:32px;border-radius:9px;border:1px solid #3575f5;background:#102561;color:#fff;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.lbtn.go{background:linear-gradient(90deg,#2575fc,#6a4bff);border-color:#7ea8ff}
-.toast-mini{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);z-index:10001;background:#0a1c4d;border:1px solid #58b0ff;color:#dff4ff;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast-mini.show{opacity:1}
-</style>
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--inner-card);
+      border: 1px solid var(--inner-border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--inner-muted);
+      margin-bottom: 8px;
+    }
+    .badge-ok { color: var(--ok); font-weight: 600; }
+    .badge-skip { color: var(--warn); font-weight: 600; }
+    .card-title { margin: 0 0 6px; font-size: 1rem; }
+    .card-body { margin: 0; color: var(--inner-muted); font-size: 0.92rem; line-height: 1.5; }
+  </style>
 </head>
 <body>
-
-<div class="notice-overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
-  <div class="notice-box"><div class="notice-inner">
-    <div class="notice-head"><div class="notice-icon">📢</div><strong id="noticeTitle">THÔNG BÁO</strong><button class="notice-close" type="button" aria-label="Đóng thông báo" onclick="closeNotice()">×</button></div>
-    <div class="notice-body">
-      <div class="notice-welcome">AD HQuan xin chào 500 ae nhé! 🔥</div>
-      <div class="notice-ticker"><span>⚡ ✨ 🔥 💎 🚀 🎯 ⚡ ✨ 🔥 💎 🚀 🎯</span></div>
-      <div class="notice-section"><b>📌 THÔNG TIN WEB</b><p>Hệ thống săn rương &amp; kho link đồng bộ tự động.</p></div>
-      <div class="notice-section"><b>💬 LIÊN HỆ ADMIN</b><a class="notice-contact" href="https://zalo.me/g/jkzddczpzuo1qld12po7" target="_blank" rel="noopener noreferrer">Mở nhóm Zalo Admin ↗</a></div>
+  <!-- NGOÀI: GIỮ NGUYÊN -->
+  <header class="outer-header">
+    <div class="outer-wrap nav-row">
+      <a class="brand" href="#">HQuann</a>
+      <span style="font-size:0.9rem;color:var(--outer-muted)">Telegram → Web Sync</span>
     </div>
-    <div class="notice-foot"><button class="notice-ok" type="button" onclick="closeNotice()">ĐÃ HIỂU — VÀO WEBSITE</button></div>
-  </div></div>
-</div>
+  </header>
 
-<div class="adm" id="adm" hidden role="dialog" aria-modal="true"><div class="w">
- <div class="adm-top"><div class="adm-lg"><div><b>HQUAN<i>.COM</i></b><small>ADMIN PANEL</small></div></div><button class="adm-x" id="admX" aria-label="Đóng">×</button></div>
-  <div id="admLogin">
-  <h2>Đăng nhập quản trị</h2>
-  <div class="box"><div class="bh">🛡️ ĐĂNG NHẬP</div>
-   <div class="fld"><span>👤</span><div><small>Tên đăng nhập</small><input id="aU" value="admin" autocomplete="username"></div></div>
-   <div class="fld"><span>🔒</span><div><small>Mật khẩu</small><input id="aP" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password"></div><button class="eye" id="aEye" type="button">👁</button></div>
-   <label class="chk"><input type="checkbox" id="aRm" checked>Ghi nhớ đăng nhập</label>
-   <button class="btn" id="aGo">⇥ Đăng nhập →</button><div class="msg bad" id="aMsg"></div>
-  </div>
- </div>
+  <main class="outer-wrap">
+    <section class="hero">
+      <h1>Bảng điều phối &amp; đồng bộ</h1>
+      <p>Phần ngoài giữ nguyên cấu trúc; khu vực bên trong đồng bộ bảng màu xanh navy/ngọc để dễ theo dõi luồng nhận từ Telegram và lọc mục bỏ qua trên Web.</p>
+    </section>
 
- <div id="admPanel" hidden>
-  <div class="adm-top" style="margin-bottom:12px"><b style="color:#7dd3ff">Bảng quản trị</b><button class="btn s g" id="aOut">Đăng xuất</button></div>
-  <div class="stabs"><button data-s="k" class="on">🔑 Key</button><button data-s="n">📢 Thông báo</button><button data-s="c">👥 CTV</button></div>
-
-  <div id="sK">
-   <div class="box"><div class="bh">➕ TẠO KEY MỚI</div>
-    <div class="g2">
-     <div class="fld"><div><small>Số lượng</small><input id="kN" type="number" min="1" max="50" value="1"></div></div>
-     <div class="fld"><div><small>Loại key</small>
-      <select id="kUnit">
-       <option value="day" selected>Key ngày</option>
-       <option value="hour">Key giờ</option>
-       <option value="month">Key tháng (30 ngày)</option>
-       <option value="forever">Vĩnh viễn</option>
-      </select>
-     </div></div>
-     <div class="fld"><div><small>Giá trị hạn</small><input id="kV" type="number" min="0" value="30"></div></div>
-     <div class="fld"><div><small>Giới hạn thiết bị / key</small><input id="kM" type="number" min="1" max="20" value="1"></div></div>
-    </div>
-    <div class="fld" style="margin-top:8px"><div><small>Nhãn (tuỳ chọn)</small><input id="kL" maxlength="40"></div></div>
-    <div class="fld" style="margin-top:8px"><div><small>Ngày giờ hết hạn (ưu tiên nếu có chọn)</small><input id="kExpiry" type="datetime-local"></div></div>
-    <div class="fld" style="margin-top:8px"><div><small>Key tự đặt (bỏ trống = tự tạo ngẫu nhiên)</small><input id="kC" placeholder="KEY-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters"></div></div>
-    <button class="btn" id="kGo">Tạo key</button><div class="msg" id="kMsg"></div>
-    <textarea class="newk" id="kOut" readonly hidden></textarea>
-    <div class="row" id="kCp" hidden><button class="btn s g" id="kCopy">Sao chép key</button></div>
-   </div>
-   <div class="box"><div class="bh">🗝️ DANH SÁCH KEY <button class="btn s g" id="kRef" style="margin-left:auto">Tải lại</button></div><div id="kList"></div></div>
-  </div>
-
-  <div id="sN" hidden><div class="box"><div class="bh">📢 THÔNG BÁO</div>
-   <label class="chk"><input type="checkbox" id="nEn">Hiện thông báo khi mở web</label>
-   <div class="fld"><div><small>Tiêu đề</small><input id="nT" maxlength="60"></div></div>
-   <div class="fld"><div><small>Lời chào</small><input id="nW" maxlength="200"></div></div>
-   <div id="nS"></div><div class="row"><button class="btn s g" id="nAdd">+ Thêm mục</button></div>
-   <div class="fld" style="margin-top:12px"><div><small>Nút liên hệ — chữ</small><input id="nCL" maxlength="60"></div></div>
-   <div class="fld"><div><small>Nút liên hệ — link https://</small><input id="nCU"></div></div>
-   <button class="btn" id="nSave">Lưu thông báo</button><div class="msg" id="nMsg"></div></div></div>
-
-  <div id="sC" hidden><div class="box"><div class="bh">👥 CỘNG TÁC VIÊN</div>
-   <div id="cL2"></div><div class="row"><button class="btn s g" id="cAdd">+ Thêm CTV</button></div>
-   <div class="fld" style="margin-top:12px"><div><small>Link đăng ký làm CTV</small><input id="cAp"></div></div>
-   <button class="btn" id="cSave">Lưu CTV</button><div class="msg" id="cMsg"></div></div></div>
- </div>
-</div></div>
-
-<div id="gate"><div class="w">
- <h1>Nhập KEY để kích hoạt</h1>
- <div class="box"><div class="bh">🔐 KÍCH HOẠT</div>
-  <form id="gForm" autocomplete="off">
-   <input id="gKey" placeholder="KEY-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" required maxlength="60">
-   <button class="go" id="gGo" type="submit">⚡ XÁC MINH VÀ VÀO WEB</button>
-  </form>
-  <div class="gm" id="gMsg"></div>
-  <div class="dv"><div style="flex:1;min-width:0"><small>📱 Device ID</small><code id="gDev"></code></div><button type="button" id="gCp">Sao chép</button></div>
- </div>
- <div class="lks"><a class="lnk" href="https://t.me/+wpNV65xUHB1mZDY1" target="_blank" rel="noopener noreferrer">✈️ Telegram Admin</a><a class="lnk" href="https://zalo.me/g/jkzddczpzuo1qld12po7" target="_blank" rel="noopener noreferrer">💬 Zalo Admin</a></div>
- <div class="ft"><a id="gAdm">🛡 Đăng nhập quản trị</a></div>
-</div></div>
-
-<div class="app">
-<div class="hd">
-  <div class="hd-top">
-    <div class="logo">⚡</div>
-    <div><h1>HQuan.com</h1><p>Hệ thống săn rương &amp; tín hiệu Live thời gian thực</p><span class="pill" id="pill"><i></i><span id="pillTx">Bot Telegram: Đang kết nối</span></span></div>
-  </div>
-  <div class="feat"><span>Nhanh hơn</span><span class="d">•</span><span>Chính xác hơn</span><span class="d">•</span><span>Ổn định hơn</span></div>
-</div>
-
-<div class="tabs">
-  <div class="tab cut t-all on" data-tab="all"><div class="in">Tất cả <small id="n-all">(0)</small></div></div>
-  <div class="tab cut t-ru" data-tab="ruong"><div class="in"><span class="ic">🧰</span>Rương<small id="n-ruong">(0)</small></div></div>
-  <div class="tab cut t-tu" data-tab="tui"><div class="in"><span class="ic">🎒</span>Túi<small id="n-tui">(0)</small></div></div>
-  <div class="tab cut t-tr" data-tab="treo"><div class="in"><span class="ic">⏳</span>Treo<small id="n-treo">(0)</small></div></div>
-  <div class="tab cut t-ctv" data-tab="ctv"><div class="in"><span class="ic">👥</span>CTV<small>Admin</small></div></div>
-</div>
-
-<div class="row">
-  <div class="chip" data-r="1">Ratio 1 <em id="r1">(0)</em></div>
-  <div class="chip" data-r="2">Ratio 2 <em id="r2">(0)</em></div>
-  <div class="chip" data-r="3">Ratio 3 <em id="r3">(0)</em></div>
-</div>
-<div class="row row2">
-  <div class="chip" data-r="ge2">Ratio ≥ 2</div>
-  <div class="chip" data-r="xu20">XU ≥ 20</div>
-  <label class="search"><input id="q" placeholder="Tìm @tên, xu, quốc gia..."></label>
-</div>
-
-<div class="stats">
-  <div class="st"><div>Tổng live<b id="tot">0</b></div></div>
-  <div class="st f"><div>Đang hoạt động<b id="act">0</b></div></div>
-</div>
-
-<a class="admin-group" href="https://t.me/+wpNV65xUHB1mZDY1" target="_blank" rel="noopener noreferrer">
-  <span class="tg-icon">✈</span>
-  <span class="ag-copy"><b>NHÓM TELEGRAM ADMIN WEB</b><small>Tham gia nhóm • Hỗ trợ và thông báo</small></span>
-  <span class="ag-go">›</span>
-</a>
-
-<div class="lh cut"><div class="in">
-  <div class="l"><div><h3>Danh sách Live</h3><small>Cập nhật liên tục • <b id="clock">--:--:--</b></small></div></div>
-  <div class="sort">Sắp theo giờ</div>
-</div></div>
-
-<section class="link-hub" id="linkSectionsWrap">
-  <div class="link-hub-top">
-    <div>
-      <h3>🔗 Kho Link Theo Mục</h3>
-      <small>Đồng bộ từ <code>links.json</code> — lọc nhanh, copy deep link hoặc mở LIVE</small>
-    </div>
-    <button class="btn s g" type="button" id="refreshLinksBtn" onclick="loadLinkSections(true)">Làm mới</button>
-  </div>
-  <div class="cat-pills" id="linkCatPills"></div>
-  <div id="linkSections" class="link-grid"><div class="ctv-empty">Đang tải mục link...</div></div>
-</section>
-<div id="list"><div class="empty">Đang tải danh sách live...</div></div>
-<div class="toast-mini" id="toastMini">Đã sao chép</div>
-
-<section class="ctv" id="ctv"><h3>👥 CỘNG TÁC VIÊN (CTV)</h3><small id="ctvSub">Đội ngũ CTV hỗ trợ anh em</small><div class="ctv-list" id="ctvList"><div class="ctv-empty">Hiện tại chưa có CTV nào.</div></div><a class="ctv-apply" id="ctvApply" href="https://t.me/+wpNV65xUHB1mZDY1" target="_blank" rel="noopener noreferrer">Đăng ký làm CTV ›</a></section>
-
-<div class="ban"><b>HQuan.com</b><span>Săn nhanh – Tối ưu – Hiệu quả</span><i></i></div>
-<div class="sp"></div>
-</div>
-
-<nav><div class="nv">
-  <a class="on">Trang chủ</a>
-  <a>Live</a>
-  <a class="ct" onclick="loadFromBot()"><div class="bt">✈</div></a>
-  <a class="rd" id="navNotice" onclick="showNotice()">Thông báo</a>
-  <a>Cài đặt</a>
-</div></nav>
-
-<script>
-const API = window.HQ_API;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let deviceId = localStorage.getItem('device_id');
-if (!deviceId) {
-  deviceId = 'device_' + crypto.randomUUID();
-  localStorage.setItem('device_id', deviceId);
-}
-
-function showNotice(){const o=document.getElementById('noticeOverlay');if(o)o.hidden=false;}
-function closeNotice(){const o=document.getElementById('noticeOverlay');if(o)o.hidden=true;}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNotice();});
-
-/* ADMIN */
-(function(){
-  const Q=s=>document.querySelector(s),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-  let AT=localStorage.getItem('hq_at')||sessionStorage.getItem('hq_at')||'',S={notice:{enabled:true,sections:[]},ctv:[]};
-  async function api(path,m,b,auth){const h={'Content-Type':'application/json'};if(auth!==false&&AT)h.Authorization='Bearer '+AT;
-    const r=await fetch(API+path,{method:m||'GET',headers:h,body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(_){}
-    if(r.status===401&&auth!==false){out();throw new Error('Phiên đăng nhập đã hết hạn')}return j;}
-  const msg=(id,t,ok)=>{const e=Q(id);e.textContent=t;e.className='msg '+(ok?'good':'bad');};
-  function open(){Q('#adm').hidden=false;AT?panel():(Q('#admLogin').hidden=false,Q('#admPanel').hidden=true);}
-  function out(){AT='';localStorage.removeItem('hq_at');sessionStorage.removeItem('hq_at');Q('#admPanel').hidden=true;Q('#admLogin').hidden=false;}
-  Q('.t-ctv').onclick=open;Q('#admX').onclick=()=>{Q('#adm').hidden=true;};Q('#aOut').onclick=out;
-  Q('#aEye').onclick=()=>{const p=Q('#aP');p.type=p.type==='password'?'text':'password';};
-  Q('#aGo').onclick=async()=>{const b=Q('#aGo');b.disabled=true;msg('#aMsg','');
-    try{const j=await api('/api/admin/login','POST',{username:Q('#aU').value.trim(),password:Q('#aP').value,remember:Q('#aRm').checked},false);
-      if(!j.ok){msg('#aMsg',j.error||'Đăng nhập thất bại.');return;}
-      AT=j.token;(Q('#aRm').checked?localStorage:sessionStorage).setItem('hq_at',AT);Q('#aP').value='';panel();}
-    catch(e){msg('#aMsg',e.message||'Lỗi kết nối');}finally{b.disabled=false;}};
-  document.querySelectorAll('.stabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.stabs button').forEach(x=>x.classList.toggle('on',x===b));['k','n','c'].forEach(k=>Q('#s'+k.toUpperCase()).hidden=k!==b.dataset.s);});
-  function panel(){Q('#admLogin').hidden=true;Q('#admPanel').hidden=false;keys();site();}
-  async function keys(){const L=Q('#kList');L.textContent='Đang tải...';
-    try{const j=await api('/api/admin/keys');if(!j.ok){L.textContent=j.error||'Lỗi tải key';return;}
-      const list=Array.isArray(j.keys)?j.keys:[];L.innerHTML='';
-      if(!list.length){L.textContent='Chưa có KEY nào.';return;}
-      list.forEach(k=>{const r=mk('div','krow');r.append(mk('b','',String(k.key||'')+(k.label?' · '+k.label:'')),mk('div','msg','Hạn: '+(k.days||'Vĩnh viễn')+' ngày'));L.appendChild(r);});
-    }catch(e){L.textContent=e.message;}}
-  Q('#kRef').onclick=keys;
-  Q('#kGo').onclick=async()=>{const b=Q('#kGo');b.disabled=true;msg('#kMsg','');
-    try{
-      const count=Math.max(1,Math.min(100,Number(Q('#kN').value)||1));
-      const unit=Q('#kUnit').value;
-      const val=Math.max(0,Number(Q('#kV').value)||0);
-      let days=unit==='hour'?val/24:unit==='month'?val*30:unit==='forever'?0:val;
-      const deviceLimit=Math.max(1,Math.min(20,Number(Q('#kM').value)||1));
-      const expiryText=Q('#kExpiry').value;
-      if(expiryText){const exp=new Date(expiryText).getTime();if(!Number.isFinite(exp)||exp<=Date.now()){msg('#kMsg','Ngày giờ hết hạn phải ở tương lai.');return;}days=(exp-Date.now())/86400000;}
-      const custom=Q('#kC').value.trim();
-      const j=await api('/api/admin/keys','POST',{count,days,deviceLimit,label:Q('#kL').value.trim(),custom});
-      if(!j.ok){msg('#kMsg',j.error||'Không tạo được KEY');return;}
-      const vals=(j.keys||[]).map(x=>typeof x==='string'?x:x&&x.key).filter(Boolean);
-      Q('#kOut').value=vals.join('\n');Q('#kOut').hidden=Q('#kCp').hidden=false;
-      msg('#kMsg','Đã tạo '+vals.length+' KEY.',1);await keys();
-    }catch(e){msg('#kMsg',e.message);}finally{b.disabled=false;}};
-  Q('#kCopy').onclick=async()=>{await navigator.clipboard.writeText(Q('#kOut').value);msg('#kMsg','Đã sao chép.',1);};
-  async function site(){try{const j=await fetch(API+'/api/site',{cache:'no-store'}).then(r=>r.json());if(j&&j.notice)S=j;}catch(_){}}
-  Q('#nSave').onclick=async()=>{S.notice.enabled=Q('#nEn').checked;S.notice.title=Q('#nT').value;S.notice.welcome=Q('#nW').value;const j=await api('/api/admin/site','PUT',S);msg('#nMsg',j.ok?'Đã lưu.':'Lỗi',j.ok);};
-  Q('#cSave').onclick=async()=>{S.ctvApplyUrl=Q('#cAp').value;const j=await api('/api/admin/site','PUT',S);msg('#cMsg',j.ok?'Đã lưu.':'Lỗi',j.ok);};
-  if(location.hash==='#admin'){closeNotice();open();}
-})();
-
-/* KHO LINK THEO MỤC */
-let ALL_LINKS=[],ACTIVE_CAT='all';
-function showToast(text){
-  const t=document.getElementById('toastMini');
-  if(!t)return;
-  t.textContent=text||'Đã sao chép';
-  t.classList.add('show');
-  clearTimeout(showToast._tm);
-  showToast._tm=setTimeout(()=>t.classList.remove('show'),1600);
-}
-window.copyLinkVal=async function(val){
-  try{await navigator.clipboard.writeText(val);showToast('Đã copy link');}
-  catch(_){showToast('Không copy tự động được');}
-};
-function renderLinkHub(){
-  const box=document.getElementById('linkSections');
-  const pills=document.getElementById('linkCatPills');
-  if(!box||!pills)return;
-  if(!Array.isArray(ALL_LINKS)||!ALL_LINKS.length){
-    pills.innerHTML='';
-    box.innerHTML='<div class="ctv-empty" style="grid-column:1/-1">Chưa có <code>links.json</code> — chạy script Python để đẩy rương lên GitHub.</div>';
-    return;
-  }
-  const cats=['all',...Array.from(new Set(ALL_LINKS.map(x=>x.category||'Khác')))];
-  if(!cats.includes(ACTIVE_CAT))ACTIVE_CAT='all';
-  pills.innerHTML=cats.map(c=>{
-    const cnt=c==='all'?ALL_LINKS.length:ALL_LINKS.filter(x=>(x.category||'Khác')===c).length;
-    const label=c==='all'?'Tất cả':c;
-    return `<button type="button" class="cat-pill ${ACTIVE_CAT===c?'on':''}" onclick="ACTIVE_CAT=${JSON.stringify(c)};renderLinkHub()">${esc(label)} (${cnt})</button>`;
-  }).join('');
-  const list=ACTIVE_CAT==='all'?ALL_LINKS:ALL_LINKS.filter(x=>(x.category||'Khác')===ACTIVE_CAT);
-  box.innerHTML=list.map(x=>{
-    const target=x.deep_link||x.live_url||'';
-    return `<article class="link-card">
-      <div class="link-card-head">
-        <span class="link-badge">${esc(x.category||'RƯƠNG TREO')}</span>
-        <span class="link-meta">${x.box?`Box ${esc(x.box)}`:''}${x.ratio?` · Ratio ${esc(x.ratio)}`:''}</span>
+    <!-- TRONG: ĐỒNG BỘ MÀU -->
+    <section class="inner-shell" aria-label="Khu vực đồng bộ">
+      <div class="inner-top">
+        <div class="status-pill" id="syncStatus">Đang chờ đồng bộ...</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="btnSimulateTele">Giả lập nhận Tele</button>
+          <button class="btn btn-primary" id="btnSyncNow">Lấy dữ liệu Web</button>
+        </div>
       </div>
-      <div class="link-title">${esc(x.tag||'HQUANNDEV')}</div>
-      <div class="link-url">${esc(target||'Chưa có link')}</div>
-      <div class="link-actions">
-        ${target?`<button type="button" class="lbtn" onclick='copyLinkVal(${JSON.stringify(String(target))})'>Copy Link</button>`:''}
-        ${x.live_url?`<a class="lbtn go" href="${esc(x.live_url)}" target="_blank" rel="noopener noreferrer">Mở LIVE ›</a>`:''}
-      </div>
-    </article>`;
-  }).join('');
-}
-async function loadLinkSections(manual){
-  try{
-    const r=await fetch('./links.json?v='+Date.now(),{cache:'no-store'});
-    if(r.ok){
-      const j=await r.json();
-      if(Array.isArray(j))ALL_LINKS=j;
+
+      <div class="grid" id="feedGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "hquann_tele_sync_v1";
+    const channel = new BroadcastChannel("hquann_tele_channel");
+
+    const feedGrid = document.getElementById("feedGrid");
+    const syncStatus = document.getElementById("syncStatus");
+
+    function loadItems() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
     }
-  }catch(_){}
-  renderLinkHub();
-  if(manual)showToast('Đã làm mới links.json');
-}
-async function loadFromBot(){
-  document.getElementById('clock').textContent=new Date().toLocaleTimeString('vi-VN');
-}
-loadLinkSections(false);
-setInterval(()=>loadLinkSections(false),15000);
-setInterval(loadFromBot,1000);
-</script>
+
+    function saveItems(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      channel.postMessage({ type: "UPDATED" });
+    }
+
+    // Rule phía Web: bỏ qua item đã đánh dấu skipOnWeb hoặc source === 'tele_only'
+    function shouldSkipOnWeb(item) {
+      return Boolean(item.skipOnWeb || item.source === "tele_only");
+    }
+
+    function render() {
+      const all = loadItems();
+      const visible = all.filter((item) => !shouldSkipOnWeb(item));
+      const skippedCount = all.length - visible.length;
+
+      syncStatus.textContent = `Web hiển thị: ${visible.length} · Bỏ qua từ Tele: ${skippedCount}`;
+
+      if (!visible.length) {
+        feedGrid.innerHTML = `<div class="card"><p class="card-body">Chưa có mục nào hợp lệ cho Web (hoặc đã bị bỏ qua theo rule Telegram).</p></div>`;
+        return;
+      }
+
+      feedGrid.innerHTML = visible
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="card-meta">
+              <span>${item.source || "telegram"}</span>
+              <span class="badge-ok">ACTIVE</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            <p class="card-body">${escapeHtml(item.content)}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Khi có tín hiệu từ Tele/tab khác -> tự nhận và render
+    function ingestFromTelegram(payload) {
+      const items = loadItems();
+      if (items.some((x) => x.id === payload.id)) return;
+      items.unshift(payload);
+      saveItems(items);
+      render();
+    }
+
+    document.getElementById("btnSimulateTele").addEventListener("click", () => {
+      const now = Date.now();
+      ingestFromTelegram({
+        id: "tele_" + now,
+        source: "telegram",
+        skipOnWeb: now % 2 === 0, // ví dụ: mục chẵn đánh dấu bỏ qua trên Web
+        title: "Sự kiện #" + String(now).slice(-4),
+        content: "Nhận tự động từ Telegram và áp dụng bộ lọc bỏ qua phía Web."
+      });
+    });
+
+    document.getElementById("btnSyncNow").addEventListener("click", render);
+    channel.onmessage = () => render();
+    window.addEventListener("storage", render);
+
+    render();
+  </script>
 </body>
 </html>
