@@ -428,11 +428,19 @@ button,input{font:inherit}
    <div class="box"><div class="bh">➕ TẠO KEY MỚI</div>
     <div class="g2">
      <div class="fld"><div><small>Số lượng</small><input id="kN" type="number" min="1" max="50" value="1"></div></div>
-     <div class="fld"><div><small>Thời hạn (ngày, 0 = vĩnh viễn)</small><input id="kD" type="number" min="0" value="30"></div></div>
+     <div class="fld"><div><small>Loại key</small>
+      <select id="kUnit">
+       <option value="day" selected>Key ngày</option>
+       <option value="hour">Key giờ</option>
+       <option value="month">Key tháng (30 ngày)</option>
+       <option value="forever">Vĩnh viễn</option>
+      </select>
+     </div></div>
+     <div class="fld"><div><small>Giá trị hạn</small><input id="kV" type="number" min="0" value="30"></div></div>
      <div class="fld"><div><small>Giới hạn thiết bị / key</small><input id="kM" type="number" min="1" max="20" value="1"></div></div>
-     <div class="fld"><div><small>Nhãn (tuỳ chọn)</small><input id="kL" maxlength="40"></div></div>
     </div>
-    <div class="fld" style="margin-top:8px"><div><small>Ngày giờ hết hạn (để trống = theo số ngày / vĩnh viễn)</small><input id="kExpiry" type="datetime-local"></div></div>
+    <div class="fld" style="margin-top:8px"><div><small>Nhãn (tuỳ chọn)</small><input id="kL" maxlength="40"></div></div>
+    <div class="fld" style="margin-top:8px"><div><small>Ngày giờ hết hạn (ưu tiên nếu có chọn)</small><input id="kExpiry" type="datetime-local"></div></div>
     <div class="fld" style="margin-top:8px"><div><small>Key tự đặt (bỏ trống = tự tạo ngẫu nhiên)</small><input id="kC" placeholder="KEY-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters"></div></div>
     <button class="btn" id="kGo">Tạo key</button><div class="msg" id="kMsg"></div>
     <p style="font-size:11.5px;color:#8fb2ff;margin-top:8px">⏱ Hạn tính từ lúc kích hoạt lần đầu · 📱 Key chỉ dùng được trên số thiết bị đã chọn · 🗑 Key hết hạn sẽ tự động bị xóa.</p>
@@ -525,6 +533,11 @@ button,input{font:inherit}
   <div class="sort"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c9a0ff" stroke-width="2" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>Sắp theo giờ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 9l7 7 7-7"/></svg></div>
 </div></div></div>
 
+<section class="ctv" id="linkSectionsWrap" style="margin-bottom:10px">
+  <h3>🔗 LINK THEO MỤC</h3>
+  <small>Tự đồng bộ từ <code>links.json</code> (hoặc dữ liệu bot)</small>
+  <div id="linkSections" class="ctv-list"><div class="ctv-empty">Đang tải mục link...</div></div>
+</section>
 <div id="list"><div class="empty">Đang tải danh sách live...</div></div>
 
 <section class="ctv" id="ctv"><h3>👥 CỘNG TÁC VIÊN (CTV)</h3><small id="ctvSub">Đội ngũ CTV hỗ trợ anh em</small><div class="ctv-list" id="ctvList"><div class="ctv-empty">Hiện tại chưa có CTV nào.</div></div><a class="ctv-apply" id="ctvApply" href="https://t.me/+wpNV65xUHB1mZDY1" target="_blank" rel="noopener noreferrer">Đăng ký làm CTV ›</a></section>
@@ -626,7 +639,9 @@ Q('#kRef').onclick=keys;
 Q('#kGo').onclick=async()=>{const b=Q('#kGo');b.disabled=true;msg('#kMsg','');Q('#kOut').hidden=Q('#kCp').hidden=true;
   try{
     const count=Math.max(1,Math.min(100,Number(Q('#kN').value)||1));
-    let days=Math.max(0,Number(Q('#kD').value)||0);
+    const unit=(Q('#kUnit')?Q('#kUnit').value:'day');
+    const val=Math.max(0,Number(Q('#kV')?Q('#kV').value:30)||0);
+    let days=unit==='hour'?val/24:unit==='month'?val*30:unit==='forever'?0:val;
     const deviceLimit=Math.max(1,Math.min(20,Number(Q('#kM').value)||1));
     const expiryText=Q('#kExpiry').value;
     if(expiryText){const exp=new Date(expiryText).getTime();if(!Number.isFinite(exp)||exp<=Date.now()){msg('#kMsg','Ngày giờ hết hạn phải ở tương lai.');return;}days=(exp-Date.now())/86400000;}
@@ -788,6 +803,45 @@ if(acc())chk();else lock();
 setInterval(()=>{if(acc())chk()},300000);
 })();
 loadFromBot();setInterval(loadFromBot,5000);setInterval(tick,250);
+
+async function loadLinkSections(){
+  const box=document.getElementById('linkSections');
+  if(!box)return;
+  let data=[];
+  try{
+    const r=await fetch('./links.json?v='+Date.now(),{cache:'no-store'});
+    if(r.ok)data=await r.json();
+  }catch(_){}
+  if(!Array.isArray(data)||!data.length){
+    box.innerHTML='<div class="ctv-empty">Chưa có links.json — đẩy rương từ Python để hiện mục.</div>';
+    return;
+  }
+  const groups=data.reduce((acc,it)=>{
+    const k=it.category||'Khác';
+    (acc[k] ||= []).push(it);
+    return acc;
+  },{});
+  box.innerHTML=Object.entries(groups).map(([cat,list])=>`
+    <div class="blk">
+      <b style="display:block;margin-bottom:6px;color:#7dd3ff">${esc(cat)} (${list.length})</b>
+      ${list.map(x=>`
+        <div class="ctv-item" style="margin-bottom:6px">
+          <div>
+            <b>${esc(x.tag||'HQUANNDEV')} · box ${esc(x.box||'-')}</b>
+            <span>Ratio ${esc(x.ratio||'-')}</span>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:6px">
+            ${x.deep_link?`<button class="btn s g" type="button" onclick="navigator.clipboard?.writeText(${JSON.stringify(String(x.deep_link))})">Copy</button>`:''}
+            ${x.live_url?`<a href="${esc(x.live_url)}" target="_blank" rel="noopener noreferrer">Mở ›</a>`:''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+loadLinkSections();
+setInterval(loadLinkSections,15000);
+
 </script>
 </body>
 </html>
